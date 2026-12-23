@@ -1,0 +1,393 @@
+{
+  "sources": [
+    {
+      "source": "zillow",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "sale"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, ZIP code or Zillow search link, e.g. 'Austin, TX'",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "realtor",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, ZIP code, county or address, e.g. 'Austin, TX' or '78704'",
+      "details": true,
+      "credits_per_row": 1
+    },
+    {
+      "source": "zillow-rentals",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state or ZIP code, e.g. 'Austin, TX'",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "redfin",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "sale"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, e.g. 'Miami, FL'",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "redfin-rentals",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, e.g. 'San Francisco, CA'",
+      "details": true,
+      "credits_per_row": 1
+    },
+    {
+      "source": "zumper",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, e.g. 'San Francisco, CA' (sent as the slug san-francisco-ca)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "padmapper",
+      "countries": [
+        "US",
+        "CA"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state or province, e.g. 'Toronto, ON'",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "apartments-com",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "City and state, e.g. 'Austin, TX'",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "craigslist",
+      "countries": [
+        "US"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "Craigslist site code, e.g. 'sfbay', 'newyork', 'losangeles'",
+      "details": true,
+      "credits_per_row": 1
+    },
+    {
+      "source": "rightmove",
+      "countries": [
+        "GB"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "UK town, area, outcode or postcode, or a Rightmove search link (a link keeps its own filters)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "zoopla",
+      "countries": [
+        "GB"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [],
+      "location": "UK town, area, London borough or outcode, or a Zoopla search link (a link keeps its own price and bedroom filters)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "idealista",
+      "countries": [
+        "ES",
+        "IT",
+        "PT"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "Place name ('madrid', 'roma, it', 'lisboa, pt') or an Idealista search link (a link keeps its own filters)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "immobiliare",
+      "countries": [
+        "IT"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "Italian city or town by its Italian name, e.g. 'Milano', 'Roma', 'Orvieto' (not 'Milan' or 'Rome')",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "immobilienscout24",
+      "countries": [
+        "DE"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [],
+      "location": "German city or district, e.g. 'Berlin' or 'München' (apartments)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "kleinanzeigen",
+      "countries": [
+        "DE"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [
+        "maxPrice"
+      ],
+      "location": "German city as written in Kleinanzeigen links, e.g. 'berlin', 'hamburg' (apartments)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "fotocasa",
+      "countries": [
+        "ES"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [],
+      "location": "Spanish city, e.g. 'madrid', or a Fotocasa search link (for price filters)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "funda",
+      "countries": [
+        "NL"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "Dutch city, town or village as Funda names it, e.g. 'Amsterdam', 'Den Haag', 'Urk'",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "leboncoin",
+      "countries": [
+        "FR"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [
+        "minPrice",
+        "maxPrice",
+        "minBeds"
+      ],
+      "location": "French city or town by its French name as written, e.g. 'Paris', 'Lyon', 'Sarlat-la-Canéda'",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "daft",
+      "countries": [
+        "IE"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [],
+      "location": "Irish place as written in Daft links, e.g. 'dublin-city', 'cork', or 'ireland'",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "otodom",
+      "countries": [
+        "PL"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [],
+      "location": "Polish city or town by name ('Warszawa', 'Kraków', 'Nidzica'), the place path from an Otodom link ('mazowieckie/warszawa/warszawa/warszawa'), or 'cala-polska' (apartments)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "imovirtual",
+      "countries": [
+        "PT"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [],
+      "location": "Portuguese district, town or parish by name ('lisboa', 'Almada', 'Paços de Ferreira'), or the place path from an Imovirtual link ('setubal/almada'); apartments, no postcodes",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "hemnet",
+      "countries": [
+        "SE"
+      ],
+      "kinds": [
+        "sale"
+      ],
+      "filters": [],
+      "location": "A hemnet.se search link, or a Hemnet location id (Stockholm is 17744)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "bayut",
+      "countries": [
+        "AE"
+      ],
+      "kinds": [
+        "rent",
+        "sale"
+      ],
+      "filters": [],
+      "location": "UAE city, e.g. 'dubai', 'abu-dhabi', or a Bayut search link (for areas and filters)",
+      "details": false,
+      "credits_per_row": 1
+    },
+    {
+      "source": "propertyfinder",
+      "countries": [
+        "AE"
+      ],
+      "kinds": [
+        "sale",
+        "rent"
+      ],
+      "filters": [],
+      "location": "UAE area or community, e.g. 'Dubai Marina', or a Property Finder search link",
+      "details": false,
+      "credits_per_row": 1
+    }
+  ]
+}

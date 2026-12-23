@@ -1,0 +1,139 @@
+{
+  "name": "Listingrail Zero-Key Sandbox Quickstart (5 Live Listings)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Listingrail Zero-Key Sandbox Quickstart\n\nTest Listingrail's normalized property schema inside n8n in 10 seconds with **no API key and 0 credits**.\n\n1. Click **Test workflow**.\n2. Change `source` in **Pick Portal** to `zillow`, `rightmove`, `idealista`, or `zumper`.\n3. Inspect the 5 live unredacted rows output by **Normalize Sandbox Rows**.\n\nWhen ready for live custom city searches, switch to `listingrail-daily-property-alerts.json` with a free 250-credit key from https://listingrail.com/#key",
+        "height": 220,
+        "width": 560,
+        "color": 4
+      },
+      "id": "sb-note-intro",
+      "name": "Sandbox Quickstart Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "sb-manual-trigger",
+      "name": "When clicking Test workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -180,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sb-source",
+              "name": "source",
+              "value": "zillow",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sb-set-portal",
+      "name": "Pick Portal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        60,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://listingrail.com/v1/sandbox/sample?source={{ $json.source }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "sb-http-fetch",
+      "name": "Fetch Live Sandbox Sample",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json || {};\nconst listings = Array.isArray(data.listings) ? data.listings : [];\nreturn listings.map((row) => {\n  const pricePerArea = (typeof row.price === 'number' && typeof row.area === 'number' && row.area > 0)\n    ? Number((row.price / row.area).toFixed(2))\n    : null;\n  return {\n    json: {\n      sandbox: Boolean(data.sandbox),\n      captured_at: data.captured_at || null,\n      source: row.source || data.source,\n      id: row.id,\n      address: row.address || row.title || null,\n      city: row.city || null,\n      country: row.country || null,\n      price: row.price ?? null,\n      currency: row.currency || null,\n      beds: row.beds ?? null,\n      baths: row.baths ?? null,\n      area: row.area ?? null,\n      area_unit: row.area_unit || null,\n      price_per_area: pricePerArea,\n      url: row.url || null,\n      summary_line: `${row.price ?? 'n/a'} ${row.currency || ''} | ${row.beds ?? '?'}bd | ${row.address || row.url}`,\n    },\n  };\n});"
+      },
+      "id": "sb-code-normalize",
+      "name": "Normalize Sandbox Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Test workflow": {
+      "main": [
+        [
+          {
+            "node": "Pick Portal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Portal": {
+      "main": [
+        [
+          {
+            "node": "Fetch Live Sandbox Sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Live Sandbox Sample": {
+      "main": [
+        [
+          {
+            "node": "Normalize Sandbox Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "real-estate"
+    },
+    {
+      "name": "listingrail"
+    },
+    {
+      "name": "sandbox"
+    }
+  ]
+}

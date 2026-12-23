@@ -1,0 +1,104 @@
+{
+  "name": "Listingrail Zero-Key Sandbox Preview (Make.com Blueprint)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://listingrail.com/v1/sandbox/sample?source=zillow",
+        "method": "get",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "timeout": 30,
+        "shareCookies": false,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "rejectUnauthorized": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Fetch 5 Live Sandbox Listings (No Key)"
+        },
+        "notes": "No API key needed. Change source=zillow to rightmove, idealista, or zumper to preview international formats."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data.listings}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Iterate Sandbox Listings"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:SetMultipleVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "listing_summary",
+            "value": "{{2.price}} {{2.currency}} | {{2.beds}}bd | {{2.address}} | {{2.url}}"
+          },
+          {
+            "name": "listing_id",
+            "value": "{{2.id}}"
+          },
+          {
+            "name": "source",
+            "value": "{{2.source}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Format Normalized Summary"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

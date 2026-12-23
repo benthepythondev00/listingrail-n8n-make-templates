@@ -1,0 +1,114 @@
+{
+  "name": "Listingrail Daily Property Search to Slack (Make.com Blueprint)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://listingrail.com/v1/listings/search",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer re_YOUR_LISTINGRAIL_KEY"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"source\":\"zillow\",\"location\":\"Austin, TX\",\"type\":\"sale\",\"maxPrice\":550000,\"minBeds\":3,\"limit\":20}",
+        "parseResponse": true,
+        "timeout": 90,
+        "shareCookies": false,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "rejectUnauthorized": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Search Listingrail API"
+        },
+        "notes": "Replace re_YOUR_LISTINGRAIL_KEY with your free 250-credit key from https://listingrail.com/#key. Swap source/location to any of the 24 supported sources."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data.listings}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Iterate Listings"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "slack:CreateMessage",
+      "version": 4,
+      "parameters": {},
+      "filter": {
+        "name": "Has valid URL and price",
+        "conditions": [
+          [
+            {
+              "a": "{{2.url}}",
+              "o": "exist"
+            },
+            {
+              "a": "{{2.price}}",
+              "b": "550000",
+              "o": "number:lessorequal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "channelType": "public",
+        "text": "New Listingrail match: {{2.address}} | {{2.price}} {{2.currency}} | {{2.beds}}bd / {{2.baths}}ba | {{2.area}} {{2.area_unit}} | {{2.url}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Post Listing to Slack"
+        },
+        "notes": "Connect your Slack workspace and select a destination channel after importing."
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

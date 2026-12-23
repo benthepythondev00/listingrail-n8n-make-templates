@@ -1,0 +1,162 @@
+{
+  "name": "Listingrail Daily Monitor Webhook Router (Make.com Blueprint)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {},
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Receive Listingrail Monitor Webhook"
+        },
+        "notes": "Create a Custom Webhook after importing, copy its URL, and pass it as webhook_url to POST https://listingrail.com/v1/monitors."
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Route New vs Price Drops"
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 3,
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "filter": {
+                "name": "Has new listings",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.new_count}}",
+                      "b": "0",
+                      "o": "number:greater"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "array": "{{1.new}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": -140,
+                  "name": "Iterate New Listings"
+                }
+              }
+            },
+            {
+              "id": 4,
+              "module": "slack:CreateMessage",
+              "version": 4,
+              "parameters": {},
+              "mapper": {
+                "channelType": "public",
+                "text": "[NEW {{1.source}} / {{1.location}}] {{3.address}} ({{3.beds}}bd) at {{3.price}} | {{3.url}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": -140,
+                  "name": "Notify Slack on New Listing"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "builtin:BasicFeeder",
+              "version": 1,
+              "parameters": {},
+              "filter": {
+                "name": "Has price changes",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{1.price_changed_count}}",
+                      "b": "0",
+                      "o": "number:greater"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "array": "{{1.price_changed}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 600,
+                  "y": 140,
+                  "name": "Iterate Price Changes"
+                }
+              }
+            },
+            {
+              "id": 6,
+              "module": "slack:CreateMessage",
+              "version": 4,
+              "parameters": {},
+              "filter": {
+                "name": "Price drop only (new < old)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{5.new_price}}",
+                      "b": "{{5.old_price}}",
+                      "o": "number:less"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "channelType": "public",
+                "text": "[PRICE DROP {{1.source}} / {{1.location}}] {{5.address}} ({{5.beds}}bd): {{5.old_price}} -> {{5.new_price}} | {{5.url}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 900,
+                  "y": 140,
+                  "name": "Notify Slack on Price Drop"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

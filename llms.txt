@@ -1,0 +1,21 @@
+# Listingrail n8n & Make.com Workflow Templates (MIT)
+
+> Ready-to-import, zero-community-node n8n Cloud workflows and Make.com scenario blueprints for real-estate listing alerts and price-drop monitoring across 22 portals in 13 countries using Listingrail.
+
+## Quick facts
+
+- Free API key (250 listings/month, no card): https://listingrail.com/#key
+- Zero-key live sandbox endpoint: https://listingrail.com/v1/sandbox/sample?source=zillow
+- Live daily feed diff sample: https://listingrail.com/v1/feed-sample
+- API documentation: https://listingrail.com/docs/
+- n8n guide: https://listingrail.com/guides/n8n-property-alerts/
+- Companion MIT MCP wrapper kit (Claude, Cursor, ChatGPT, Codex): https://github.com/benthepythondev00/listingrail-mcp-kit
+
+## Templates
+
+- [workflows/n8n/listingrail-daily-property-alerts.json](https://raw.githubusercontent.com/benthepythondev00/listingrail-n8n-make-templates/main/workflows/n8n/listingrail-daily-property-alerts.json): Scheduled daily search, static-data dedupe by source:id, price-drop % calculation, Slack digest, Google Sheets, and custom webhook
+- [workflows/n8n/listingrail-sandbox-quickstart.json](https://raw.githubusercontent.com/benthepythondev00/listingrail-n8n-make-templates/main/workflows/n8n/listingrail-sandbox-quickstart.json): Zero-key 10-second test workflow fetching 5 live normalized rows
+- [workflows/n8n/listingrail-monitor-webhook-router.json](https://raw.githubusercontent.com/benthepythondev00/listingrail-n8n-make-templates/main/workflows/n8n/listingrail-monitor-webhook-router.json): Push webhook receiver for Listingrail 06:20 UTC daily monitors
+- [workflows/make/listingrail-daily-property-alerts.blueprint.json](https://raw.githubusercontent.com/benthepythondev00/listingrail-n8n-make-templates/main/workflows/make/listingrail-daily-property-alerts.blueprint.json): Make.com scheduled search -> Iterator -> filter -> Slack blueprint
+- [workflows/make/listingrail-sandbox-quickstart.blueprint.json](https://raw.githubusercontent.com/benthepythondev00/listingrail-n8n-make-templates/main/workflows/make/listingrail-sandbox-quickstart.blueprint.json): Make.com zero-key 5-row live sandbox blueprint
+- [workflows/make/listingrail-monitor-webhook-router.blueprint.json](https://raw.githubusercontent.com/benthepythondev00/listingrail-n8n-make-templates/main/workflows/make/listingrail-monitor-webhook-router.blueprint.json): Make.com Custom Webhook -> Router -> New listings & Price drops blueprint

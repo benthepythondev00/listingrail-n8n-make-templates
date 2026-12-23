@@ -1,0 +1,193 @@
+{
+  "name": "Listingrail Monitor Webhook Router (New Listings & Price Drops)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Listingrail Daily Monitor Webhook Router\n\n### Who is it for\nTeams running Listingrail hosted daily monitors (checked every day at 06:20 UTC) who want push-based alerts without polling.\n\n### How to set up\n1. Activate this workflow and copy the **Production Webhook URL** from **Receive Monitor Webhook**.\n2. Register that URL as `webhook_url` when creating a monitor via `POST https://listingrail.com/v1/monitors` or at https://listingrail.com/monitors/.\n3. Enable **Post Price Drop to Slack** and/or **Log All Events to Google Sheets** with your credentials.\n\n### Payload format\nMatches Listingrail's live daily monitor payload (`new[]`, `price_changed[]` with `old_price` & `new_price`, `removed[]`). Price rises are excluded from the price-drop route automatically.",
+        "height": 260,
+        "width": 600,
+        "color": 4
+      },
+      "id": "wh-note-intro",
+      "name": "Monitor Webhook Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -220,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "listingrail-monitor",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "wh-trigger",
+      "name": "Receive Monitor Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -200,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json || {};\nconst body = raw.body && typeof raw.body === 'object' ? raw.body : raw;\nif (body.first_check === true) {\n  return [];\n}\nconst base = {\n  monitor_id: body.monitor_id ?? null,\n  source: body.source || null,\n  location: body.location || null,\n  checked_at: body.checked_at || new Date().toISOString(),\n};\nconst events = [];\n\nfor (const row of Array.isArray(body.new) ? body.new : []) {\n  events.push({\n    json: {\n      ...base,\n      event_type: 'new_listing',\n      id: row.id,\n      url: row.url || null,\n      address: row.address || null,\n      postal_code: row.postal_code || null,\n      beds: row.beds ?? null,\n      price: row.price ?? null,\n      old_price: null,\n      new_price: row.price ?? null,\n      drop_amount: null,\n      drop_percent: null,\n    },\n  });\n}\n\nfor (const row of Array.isArray(body.price_changed) ? body.price_changed : []) {\n  const oldP = typeof row.old_price === 'number' ? row.old_price : null;\n  const newP = typeof row.new_price === 'number' ? row.new_price : (typeof row.price === 'number' ? row.price : null);\n  if (oldP === null || newP === null || newP >= oldP) continue;\n  const dropAmount = Number((oldP - newP).toFixed(2));\n  const dropPercent = oldP > 0 ? Number(((dropAmount / oldP) * 100).toFixed(2)) : 0;\n  events.push({\n    json: {\n      ...base,\n      event_type: 'price_drop',\n      id: row.id,\n      url: row.url || null,\n      address: row.address || null,\n      postal_code: row.postal_code || null,\n      beds: row.beds ?? null,\n      price: newP,\n      old_price: oldP,\n      new_price: newP,\n      drop_amount: dropAmount,\n      drop_percent: dropPercent,\n    },\n  });\n}\n\nreturn events;"
+      },
+      "id": "wh-code-split",
+      "name": "Split Monitor Diff Events",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-drop",
+              "leftValue": "={{ $json.event_type }}",
+              "rightValue": "price_drop",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "wh-if-drop",
+      "name": "Is Price Drop?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        340,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "id"
+        },
+        "text": "={{ `Price drop (-${$json.drop_percent}%): ${$json.address} (${$json.beds ?? '?'}bd) dropped from ${$json.old_price} to ${$json.new_price} | ${$json.url}` }}",
+        "otherOptions": {}
+      },
+      "id": "wh-slack-drop",
+      "name": "Post Price Drop to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        620,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "MonitorEvents",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "wh-sheets-new",
+      "name": "Log New Listings to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        620,
+        180
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Receive Monitor Webhook": {
+      "main": [
+        [
+          {
+            "node": "Split Monitor Diff Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Monitor Diff Events": {
+      "main": [
+        [
+          {
+            "node": "Is Price Drop?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Price Drop?": {
+      "main": [
+        [
+          {
+            "node": "Post Price Drop to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log New Listings to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "real-estate"
+    },
+    {
+      "name": "listingrail"
+    },
+    {
+      "name": "webhook"
+    }
+  ]
+}

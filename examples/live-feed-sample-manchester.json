@@ -1,0 +1,651 @@
+{
+  "city": "Manchester",
+  "started": "2026-11-14",
+  "monitors": [
+    {
+      "monitor_id": 1,
+      "source": "rightmove",
+      "location": "Manchester",
+      "filters": {
+        "type": "sale",
+        "limit": 500
+      },
+      "checked_at": "2026-12-23T06:20:21.186460",
+      "previous_check": "2026-12-22T06:20:19.148404",
+      "first_check": false,
+      "listings_seen": 500,
+      "search_complete": false,
+      "new_count": 39,
+      "removed_count": 2,
+      "price_changed_count": 4,
+      "new": [
+        {
+          "id": "96673953",
+          "url": "https://www.rightmove.co.uk/properties/96673953",
+          "address": "Aspenwood Drive, Blackley, Manchester, M9",
+          "postal_code": null,
+          "beds": 3,
+          "price": 280000
+        },
+        {
+          "id": "96673020",
+          "url": "https://www.rightmove.co.uk/properties/96673020",
+          "address": "Betsham Street, Manchester",
+          "postal_code": null,
+          "beds": 2,
+          "price": 157000
+        },
+        {
+          "id": "96672231",
+          "url": "https://www.rightmove.co.uk/properties/96672231",
+          "address": "Westwood Road, Stretford, Manchester, M32",
+          "postal_code": null,
+          "beds": 3,
+          "price": 330000
+        },
+        {
+          "id": "96670701",
+          "url": "https://www.rightmove.co.uk/properties/96670701",
+          "address": "Flat 73, Southmoor, 23 Glebelands Road, Manchester, Greater Manchester M23 1HR",
+          "postal_code": null,
+          "beds": 1,
+          "price": 45000
+        },
+        {
+          "id": "96668805",
+          "url": "https://www.rightmove.co.uk/properties/96668805",
+          "address": "Lewisham Avenue, Manchester, Greater Manchester",
+          "postal_code": null,
+          "beds": 3,
+          "price": 210000
+        },
+        {
+          "id": "96668685",
+          "url": "https://www.rightmove.co.uk/properties/96668685",
+          "address": "Kingsway, Manchester, Greater Manchester, M19",
+          "postal_code": null,
+          "beds": 3,
+          "price": 325000
+        },
+        {
+          "id": "96668451",
+          "url": "https://www.rightmove.co.uk/properties/96668451",
+          "address": "Mirfield Road, Blackley",
+          "postal_code": null,
+          "beds": 3,
+          "price": 210000
+        },
+        {
+          "id": "96666996",
+          "url": "https://www.rightmove.co.uk/properties/96666996",
+          "address": "Two Didsbury Point,\r\nDidsbury,\r\nM20 2EU",
+          "postal_code": null,
+          "beds": 2,
+          "price": 32000
+        },
+        {
+          "id": "96666774",
+          "url": "https://www.rightmove.co.uk/properties/96666774",
+          "address": "Two Didsbury Point,\r\nDidsbury,\r\nM20 2EU",
+          "postal_code": null,
+          "beds": 2,
+          "price": 78750
+        },
+        {
+          "id": "96666879",
+          "url": "https://www.rightmove.co.uk/properties/96666879",
+          "address": "Aldersley Avenue, Blackley, Manchester, M9",
+          "postal_code": null,
+          "beds": 3,
+          "price": 240000
+        },
+        {
+          "id": "96666567",
+          "url": "https://www.rightmove.co.uk/properties/96666567",
+          "address": "Scenic Street, Manchester, Lancashire, M18",
+          "postal_code": null,
+          "beds": 4,
+          "price": 475000
+        },
+        {
+          "id": "96666363",
+          "url": "https://www.rightmove.co.uk/properties/96666363",
+          "address": "Two Didsbury Point,\r\nDidsbury,\r\nM20 2EU",
+          "postal_code": null,
+          "beds": 2,
+          "price": 158000
+        },
+        {
+          "id": "96666114",
+          "url": "https://www.rightmove.co.uk/properties/96666114",
+          "address": "Two Didsbury Point,\r\nDidsbury,\r\nM20 2EU",
+          "postal_code": null,
+          "beds": 2,
+          "price": 80000
+        },
+        {
+          "id": "96665961",
+          "url": "https://www.rightmove.co.uk/properties/96665961",
+          "address": "Two Didsbury Point,\r\nDidsbury,\r\nM20 2EU",
+          "postal_code": null,
+          "beds": 2,
+          "price": 31500
+        },
+        {
+          "id": "96665385",
+          "url": "https://www.rightmove.co.uk/properties/96665385",
+          "address": "Edge Lane, Stretford, M32",
+          "postal_code": null,
+          "beds": 2,
+          "price": 150000
+        },
+        {
+          "id": "96665109",
+          "url": "https://www.rightmove.co.uk/properties/96665109",
+          "address": "City View, Highclere Avenue, Manchester, M7 4ZU",
+          "postal_code": null,
+          "beds": 2,
+          "price": 75000
+        },
+        {
+          "id": "96655446",
+          "url": "https://www.rightmove.co.uk/properties/96655446",
+          "address": "West One, Manchester M50",
+          "postal_code": null,
+          "beds": 3,
+          "price": 425000
+        },
+        {
+          "id": "96661512",
+          "url": "https://www.rightmove.co.uk/properties/96661512",
+          "address": "Risley Avenue, Blackley, Manchester, M9",
+          "postal_code": null,
+          "beds": 3,
+          "price": 285000
+        },
+        {
+          "id": "96660822",
+          "url": "https://www.rightmove.co.uk/properties/96660822",
+          "address": "Campbell Road, Swinton,  Manchester",
+          "postal_code": null,
+          "beds": 3,
+          "price": 400000
+        },
+        {
+          "id": "96659667",
+          "url": "https://www.rightmove.co.uk/properties/96659667",
+          "address": "Castlerea Close, Eccles, Manchester",
+          "postal_code": null,
+          "beds": 2,
+          "price": 230000
+        },
+        {
+          "id": "96659487",
+          "url": "https://www.rightmove.co.uk/properties/96659487",
+          "address": "STERLING AVENUE, SALFORD, M3",
+          "postal_code": null,
+          "beds": 3,
+          "price": 445000
+        },
+        {
+          "id": "96658101",
+          "url": "https://www.rightmove.co.uk/properties/96658101",
+          "address": "Beetham Tower, 301 Deansgate, Deansgate, Manchester City Centre, M3",
+          "postal_code": null,
+          "beds": 2,
+          "price": 240000
+        },
+        {
+          "id": "96656559",
+          "url": "https://www.rightmove.co.uk/properties/96656559",
+          "address": "Manor Road, Levenshulme, Manchester, M19",
+          "postal_code": null,
+          "beds": 2,
+          "price": 250000
+        },
+        {
+          "id": "96656127",
+          "url": "https://www.rightmove.co.uk/properties/96656127",
+          "address": "Modern 2B2B Apartment | Local Crescent | Salford M5|LC367190B",
+          "postal_code": null,
+          "beds": 2,
+          "price": 279950
+        },
+        {
+          "id": "96655545",
+          "url": "https://www.rightmove.co.uk/properties/96655545",
+          "address": "West One, Manchester M50",
+          "postal_code": null,
+          "beds": 1,
+          "price": 239950
+        },
+        {
+          "id": "96655344",
+          "url": "https://www.rightmove.co.uk/properties/96655344",
+          "address": "New Build Manchester City Centre Buy to Let Apartment, Manchester M1",
+          "postal_code": null,
+          "beds": 1,
+          "price": 175000
+        },
+        {
+          "id": "96655287",
+          "url": "https://www.rightmove.co.uk/properties/96655287",
+          "address": "Fully Managed New Build Manchester City Centre Buy to Let, Manchester M1",
+          "postal_code": null,
+          "beds": 1,
+          "price": 194950
+        },
+        {
+          "id": "96655164",
+          "url": "https://www.rightmove.co.uk/properties/96655164",
+          "address": "Fully Managed Manchester Buy to Let Apartment, Manchester M5",
+          "postal_code": null,
+          "beds": 2,
+          "price": 230000
+        },
+        {
+          "id": "96654519",
+          "url": "https://www.rightmove.co.uk/properties/96654519",
+          "address": "West One, Manchester M50",
+          "postal_code": null,
+          "beds": 2,
+          "price": 299950
+        },
+        {
+          "id": "96654363",
+          "url": "https://www.rightmove.co.uk/properties/96654363",
+          "address": "Merchants Wharf, Manchester M5",
+          "postal_code": null,
+          "beds": 3,
+          "price": 499950
+        },
+        {
+          "id": "96654423",
+          "url": "https://www.rightmove.co.uk/properties/96654423",
+          "address": "Hart Road, Manchester, Greater Manchester",
+          "postal_code": null,
+          "beds": 2,
+          "price": 180000
+        },
+        {
+          "id": "96654261",
+          "url": "https://www.rightmove.co.uk/properties/96654261",
+          "address": "Embankment Exchange, Manchester M3",
+          "postal_code": null,
+          "beds": 2,
+          "price": 325000
+        },
+        {
+          "id": "96654117",
+          "url": "https://www.rightmove.co.uk/properties/96654117",
+          "address": "Manchester City Centre Buy to Let, Manchester M1",
+          "postal_code": null,
+          "beds": 1,
+          "price": 250000
+        },
+        {
+          "id": "96653997",
+          "url": "https://www.rightmove.co.uk/properties/96653997",
+          "address": "Hands Off High Yield Manchester City Centre Apartment, Manchester M1",
+          "postal_code": null,
+          "beds": 1,
+          "price": 149950
+        },
+        {
+          "id": "96653907",
+          "url": "https://www.rightmove.co.uk/properties/96653907",
+          "address": "Fully Managed Manchester City Centre Buy to Let, Manchester M1",
+          "postal_code": null,
+          "beds": 1,
+          "price": 169950
+        },
+        {
+          "id": "96653667",
+          "url": "https://www.rightmove.co.uk/properties/96653667",
+          "address": "Apartment Abito, Manchester",
+          "postal_code": null,
+          "beds": 0,
+          "price": 120000
+        },
+        {
+          "id": "96652059",
+          "url": "https://www.rightmove.co.uk/properties/96652059",
+          "address": "Riverton Road, Didsbury",
+          "postal_code": null,
+          "beds": 4,
+          "price": 380000
+        },
+        {
+          "id": "96651807",
+          "url": "https://www.rightmove.co.uk/properties/96651807",
+          "address": "Landsberg Road, Failsworth, Manchester",
+          "postal_code": null,
+          "beds": 3,
+          "price": 280000
+        },
+        {
+          "id": "96664941",
+          "url": "https://www.rightmove.co.uk/properties/96664941",
+          "address": "Beamsley Drive,  Manchester",
+          "postal_code": null,
+          "beds": 2,
+          "price": 140000
+        }
+      ],
+      "removed": [
+        {
+          "id": "93239628",
+          "url": "https://www.rightmove.co.uk/properties/93239628",
+          "address": "Fully Managed New Build Manchester City Centre Buy to Let, Manchester M1",
+          "postal_code": null,
+          "beds": 1,
+          "price": 194950
+        },
+        {
+          "id": "96475416",
+          "url": "https://www.rightmove.co.uk/properties/96475416",
+          "address": "One Victoria, Great Ducie Street, Manchester M3",
+          "postal_code": null,
+          "beds": 2,
+          "price": 335000
+        }
+      ],
+      "price_changed": [
+        {
+          "id": "95689356",
+          "url": "https://www.rightmove.co.uk/properties/95689356",
+          "address": "Albert Avenue, Gorton",
+          "postal_code": null,
+          "beds": 3,
+          "price": 200000,
+          "old_price": 210000,
+          "new_price": 200000
+        },
+        {
+          "id": "93773478",
+          "url": "https://www.rightmove.co.uk/properties/93773478",
+          "address": "Newton Street, Manchester, M1",
+          "postal_code": null,
+          "beds": 1,
+          "price": 150000,
+          "old_price": 160000,
+          "new_price": 150000
+        },
+        {
+          "id": "94305333",
+          "url": "https://www.rightmove.co.uk/properties/94305333",
+          "address": "Rotherby Road, Manchester",
+          "postal_code": null,
+          "beds": 3,
+          "price": 245000,
+          "old_price": 250000,
+          "new_price": 245000
+        },
+        {
+          "id": "96621801",
+          "url": "https://www.rightmove.co.uk/properties/96621801",
+          "address": "113 Newton Street, Northern Quarter",
+          "postal_code": null,
+          "beds": 2,
+          "price": 190000,
+          "old_price": 200000,
+          "new_price": 190000
+        }
+      ]
+    },
+    {
+      "monitor_id": 2,
+      "source": "zoopla",
+      "location": "Manchester",
+      "filters": {
+        "type": "sale",
+        "limit": 500
+      },
+      "checked_at": "2026-12-23T06:20:29.246555",
+      "previous_check": "2026-12-22T06:20:26.568897",
+      "first_check": false,
+      "listings_seen": 500,
+      "search_complete": false,
+      "new_count": 23,
+      "removed_count": 6,
+      "price_changed_count": 0,
+      "new": [
+        {
+          "id": "75034783",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75034783/",
+          "address": "Aspenwood Drive, Blackley, Manchester M9",
+          "postal_code": "M9",
+          "beds": 3,
+          "price": 280000
+        },
+        {
+          "id": "75034666",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75034666/",
+          "address": "Betsham Street, Manchester M15",
+          "postal_code": "M15",
+          "beds": 2,
+          "price": 157000
+        },
+        {
+          "id": "75033857",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033857/",
+          "address": "Lewisham Avenue, Manchester, Greater Manchester M40",
+          "postal_code": "M40",
+          "beds": 3,
+          "price": 210000
+        },
+        {
+          "id": "75033831",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033831/",
+          "address": "Kingsway, Manchester, Greater Manchester M19",
+          "postal_code": "M19",
+          "beds": 3,
+          "price": 325000
+        },
+        {
+          "id": "75033777",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033777/",
+          "address": "Silkbank Wharf, 21 Derwent Street, Salford, Machester M5, Manchester",
+          "postal_code": null,
+          "beds": 2,
+          "price": 354100
+        },
+        {
+          "id": "75033776",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033776/",
+          "address": "Mirfield Road, Blackley M9",
+          "postal_code": "M9",
+          "beds": 3,
+          "price": 210000
+        },
+        {
+          "id": "75033762",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033762/",
+          "address": "Silkbank Wharf, 21 Derwent Street, Salford, Machester M5, Manchester",
+          "postal_code": null,
+          "beds": 2,
+          "price": 350055
+        },
+        {
+          "id": "75033739",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033739/",
+          "address": "Silkbank Wharf, 21 Derwent Street, Salford, Machester M5, Manchester",
+          "postal_code": null,
+          "beds": 2,
+          "price": 355000
+        },
+        {
+          "id": "75033740",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033740/",
+          "address": "151 Boundary Lane, Manchester M15",
+          "postal_code": "M15",
+          "beds": 2,
+          "price": 258000
+        },
+        {
+          "id": "75033730",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033730/",
+          "address": "Silkbank Wharf, 21 Derwent Street, Salford, Machester M5, Manchester",
+          "postal_code": null,
+          "beds": 3,
+          "price": 353625
+        },
+        {
+          "id": "75033704",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033704/",
+          "address": "Silkbank Wharf, 21 Derwent Street, Salford, Machester M5, Manchester",
+          "postal_code": null,
+          "beds": 2,
+          "price": 330250
+        },
+        {
+          "id": "75033679",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033679/",
+          "address": "Silkbank Wharf, 21 Derwent Street, Salford, Machester M5, Manchester",
+          "postal_code": null,
+          "beds": 1,
+          "price": 243500
+        },
+        {
+          "id": "75033457",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033457/",
+          "address": "Scenic Street, Manchester, Lancashire M18",
+          "postal_code": "M18",
+          "beds": 4,
+          "price": 475000
+        },
+        {
+          "id": "75033428",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75033428/",
+          "address": "Taylorson Street South, Salford M5",
+          "postal_code": "M5",
+          "beds": 1,
+          "price": 65000
+        },
+        {
+          "id": "60676585",
+          "url": "https://www.zoopla.co.uk/for-sale/details/60676585/",
+          "address": "City View, Highclere Avenue, Manchester M7",
+          "postal_code": "M7",
+          "beds": 2,
+          "price": 75000
+        },
+        {
+          "id": "75032376",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75032376/",
+          "address": "Risley Avenue, Blackley, Manchester M9",
+          "postal_code": "M9",
+          "beds": 3,
+          "price": 285000
+        },
+        {
+          "id": "75032213",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75032213/",
+          "address": "Campbell Road, Swinton, Manchester M27",
+          "postal_code": "M27",
+          "beds": 3,
+          "price": 400000
+        },
+        {
+          "id": "75032028",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75032028/",
+          "address": "Castlerea Close, Eccles, Manchester M30",
+          "postal_code": "M30",
+          "beds": 2,
+          "price": 230000
+        },
+        {
+          "id": "75031990",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75031990/",
+          "address": "Sterling Avenue, Salford M3",
+          "postal_code": "M3",
+          "beds": 3,
+          "price": 445000
+        },
+        {
+          "id": "75031737",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75031737/",
+          "address": "Cambridge Street, Manchester M1, Manchester",
+          "postal_code": null,
+          "beds": 3,
+          "price": 488566
+        },
+        {
+          "id": "75031739",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75031739/",
+          "address": "Beetham Tower, 301 Deansgate, Deansgate, Manchester City Centre M3",
+          "postal_code": "M3",
+          "beds": 2,
+          "price": 240000
+        },
+        {
+          "id": "75031385",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75031385/",
+          "address": "Transmission House, 11, Tib Street, Manchester M4",
+          "postal_code": "M4",
+          "beds": 2,
+          "price": 250000
+        },
+        {
+          "id": "75031073",
+          "url": "https://www.zoopla.co.uk/for-sale/details/75031073/",
+          "address": "Hart Road, Manchester, Greater Manchester M14",
+          "postal_code": "M14",
+          "beds": 2,
+          "price": 180000
+        }
+      ],
+      "removed": [
+        {
+          "id": "74917437",
+          "url": "https://www.zoopla.co.uk/for-sale/details/74917437/",
+          "address": "Higher Croft, Eccles M30",
+          "postal_code": "M30",
+          "beds": 3,
+          "price": 220000
+        },
+        {
+          "id": "74916764",
+          "url": "https://www.zoopla.co.uk/for-sale/details/74916764/",
+          "address": "The Hollies, West Didsbury M20",
+          "postal_code": "M20",
+          "beds": 4,
+          "price": 715000
+        },
+        {
+          "id": "74898462",
+          "url": "https://www.zoopla.co.uk/for-sale/details/74898462/",
+          "address": "Castlewood Road, Salford M7",
+          "postal_code": "M7",
+          "beds": 3,
+          "price": 250000
+        },
+        {
+          "id": "74893188",
+          "url": "https://www.zoopla.co.uk/for-sale/details/74893188/",
+          "address": "Redlynch Walk, Manchester M8",
+          "postal_code": "M8",
+          "beds": 2,
+          "price": 90000
+        },
+        {
+          "id": "74886266",
+          "url": "https://www.zoopla.co.uk/for-sale/details/74886266/",
+          "address": "Kean Place, Eccles M30",
+          "postal_code": "M30",
+          "beds": 1,
+          "price": 140000
+        },
+        {
+          "id": "74886158",
+          "url": "https://www.zoopla.co.uk/for-sale/details/74886158/",
+          "address": "Hayfield Road, Salford M6",
+          "postal_code": "M6",
+          "beds": 2,
+          "price": 210000
+        }
+      ],
+      "price_changed": []
+    }
+  ]
+}
